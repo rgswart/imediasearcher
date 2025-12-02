@@ -1,0 +1,15 @@
+/* src/css/IMediaSearchHomePage.css */
+
+/* set dropdown menu max height */
+.version-dropdown .dropdown-menu {
+  max-height: 40vh;
+  /*Provide scrollbar to dropdown if over 40vh worth of contents is provided*/
+  overflow-y: auto;
+}
+
+/*A 10px padding at the bottom of the dropdown*/
+.version-dropdown .dropdown-menu::after {
+  content: "";
+  display: block;
+  height: 10px;
+}

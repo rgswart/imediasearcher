@@ -1,24 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js //
+
+// Imports //
+
+//Import custom css style sheet
+import "./App.css";
+import { BrowserRouter as Router, Routes, Route } from "react-router";
+
+// Import custom components
+import Navbar from "./routes/Navbar.js";
+import IMediaSearchHomePage from "./routes/IMediaSearchHomePage.js";
+import DisclaimerAlert from "./components/DisclaimerAlert.js";
+
+// Functionality //
 
 function App() {
+  // Render section //
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      {/*Render navbar across all components*/}
+      {<Navbar />}
+      <Routes>
+        {/*Create route to IMediaSearchHomePage*/}
+        <Route path="/" element={<IMediaSearchHomePage />} />
+      </Routes>
+      <DisclaimerAlert></DisclaimerAlert>
+    </Router>
   );
 }
 
